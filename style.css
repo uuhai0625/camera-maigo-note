@@ -168,8 +168,8 @@ b, strong { font-weight: 700; }
 .page .point { max-width: var(--measure); margin: 0 0 1.6em; padding: 14px 18px; background: var(--fig-hi); border-left: 4px solid var(--sign); border-radius: var(--radius); }
 .page .point .point-label { display: block; font-size: 13px; letter-spacing: .08em; color: var(--sign-text); margin-bottom: 4px; }
 .page .point p { margin: 0; font-size: 17px; line-height: 1.8; }
-.page .point p + p { margin-top: .6em; }
-.page .point ul { margin: .5em 0 0; padding-left: 1.2em; }
+.page .point p + p, .page .point ol + p { margin-top: .6em; }
+.page .point ul, .page .point ol { margin: .5em 0 0; padding-left: 1.2em; }
 .page .point li { font-size: 16px; line-height: 1.75; }
 .page .point li + li { margin-top: .3em; }
 .page .note { max-width: var(--measure); margin: 0 0 1.6em; }
