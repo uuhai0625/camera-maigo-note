@@ -407,3 +407,22 @@ a.term { color: inherit; text-decoration: underline dotted var(--sign-text); tex
 .aff-card.rk:hover .go { filter: brightness(1.15); }
 /* トップの機種別の小見出し(2026-11-01) */
 .destination .stops-sub { font-size: 15px; margin: 28px 0 10px; color: var(--ink-sub); font-weight: 700; }
+
+/* 記事の冒頭: 短い答え→人数→行き先→くわしい内訳(2026-12-27 デザイン直し) */
+.page .point ul.facts, .page .point ul.go { list-style: none; padding: 0; }
+.page .point ul.facts { margin: 12px 0 0; border-top: 1px solid var(--sign-text); }
+.page .point ul.facts li { display: flex; gap: 14px; align-items: baseline; margin: 0; padding: 7px 0; border-bottom: 1px solid var(--contour); font-size: 15px; line-height: 1.6; }
+.page .point ul.facts b { flex: 0 0 3.2em; font-family: var(--font-num); font-size: 17px; color: var(--sign-text); }
+.page .point p.cav { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-sub); }
+.page .point ul.go { margin: 8px 0 0; }
+.page .point ul.go li { margin: 0; }
+.page .point ul.go a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 6px 0; font-size: 15px; font-weight: 700; line-height: 1.5; text-decoration: none; border-bottom: 1px solid var(--contour); }
+.page .point ul.go a::after { content: "→" / ""; font-family: var(--font-num); flex: none; }
+.page .point ul.go a[href^="#"]::after { content: "↓" / ""; }
+.page .point ul.go a:hover { text-decoration: underline; }
+.page .point details summary { cursor: pointer; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--sign-text); }
+.page .point details p, .page .point details li { font-size: 15px; }
+.page .totoc { margin: 28px 0 -36px; text-align: right; font-size: 14px; }
+.page .totoc a { display: inline-block; padding: 10px 0; }
+.page .totoc a::after { content: " ↑" / ""; font-family: var(--font-num); }
+.page details.toc { scroll-margin-top: 16px; }
