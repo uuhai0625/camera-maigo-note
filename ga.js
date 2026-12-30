@@ -31,4 +31,22 @@ if (GA_MEASUREMENT_ID && !isLocalDev) {
   };
   document.addEventListener('click', onAffClick);
   document.addEventListener('auxclick', onAffClick);
+
+  // 広告カードが見えた回数(半分以上が1秒続けて見えたら、1ページ表示でカードごとに1回)。クリックの分母にする(2026-12-31)
+  if ('IntersectionObserver' in window) {
+    const timers = new Map();
+    const io = new IntersectionObserver((entries) => entries.forEach(({ target, intersectionRatio }) => {
+      clearTimeout(timers.get(target));
+      if (intersectionRatio < 0.5) return;
+      timers.set(target, setTimeout(() => {
+        io.unobserve(target);
+        gtag('event', 'affiliate_view', {
+          aff_slot: target.dataset.aff || '',
+          program: target.dataset.program || '',
+          page_path: location.pathname,
+        });
+      }, 1000));
+    }), { threshold: 0.5 });
+    document.querySelectorAll('.aff-card').forEach((card) => io.observe(card));
+  }
 }
