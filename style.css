@@ -403,7 +403,9 @@ a.term { color: inherit; text-decoration: underline dotted var(--sign-text); tex
 /* 楽天のaタグは公式出力のまま変えられないので、当たり判定だけカード全体に広げる(2026-10-31 事業レビュー) */
 .aff-card.rk { position: relative; }
 .aff-card.rk .go a::before { content: ""; position: absolute; inset: 0; }
-.aff-card.rk:hover .go { filter: brightness(1.15); }
+/* filterやtransformを付けると当たり判定がボタンの大きさに縮むので、背景色で明るさを変える(2026-12-31) */
+.aff-card.rk:hover .go, .aff-card.rk:active .go { filter: none; transform: none; background: color-mix(in srgb, var(--sign) 88%, #fff); }
+@media (prefers-color-scheme: dark) { .aff-card.rk:hover .go, .aff-card.rk:active .go { background: color-mix(in srgb, var(--sign) 88%, #000); } }
 /* A8のカード(2026-12-30): 発行コード(a+計測画像)を加工せず見出しに置き、当たり判定だけカード全体に広げる */
 .aff-card.a8 { position: relative; isolation: isolate; }
 .aff-card.a8 b a { color: inherit; text-decoration: none; }
